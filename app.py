@@ -8124,34 +8124,40 @@ let intervaloAlarmaSonora = null;
 let intervaloTituloPestana = null;
 const tituloOriginalPagina = document.title;
 
-// 🔊 ALARMA SONORA INTENSA (Triple pulso penetrante)
+// 🔔 SONIDO SUAVE Y ARMÓNICO (Estilo notificación cálida)
 function reproducirSonidoAlerta() {{
     try {{
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
 
-        const tiempos = [0, 0.22, 0.44];
-        const frecuencias = [987.77, 1174.66, 1318.51];
+        // Dos notas suaves y cálidas (Do5 -> Mi5)
+        const notas = [
+            {{ freq: 523.25, inicio: 0, duracion: 0.35 }},
+            {{ freq: 659.25, inicio: 0.16, duracion: 0.45 }}
+        ];
 
-        tiempos.forEach((t, idx) => {{
+        notas.forEach(n => {{
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
-            osc.type = "triangle"; 
-            osc.frequency.setValueAtTime(frecuencias[idx], ctx.currentTime + t);
+            osc.type = "sine"; // Onda pura, sin estridencia
+            osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.inicio);
 
-            gain.gain.setValueAtTime(0.01, ctx.currentTime + t);
-            gain.gain.linearRampToValueAtTime(0.65, ctx.currentTime + t + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.19);
+            // Volumen suave (0.14) con entrada y salida desvanecida
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + n.inicio);
+            gain.gain.linearRampToValueAtTime(0.14, ctx.currentTime + n.inicio + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.inicio + n.duracion);
 
             osc.connect(gain);
             gain.connect(ctx.destination);
 
-            osc.start(ctx.currentTime + t);
-            osc.stop(ctx.currentTime + t + 0.20);
+            osc.start(ctx.currentTime + n.inicio);
+            osc.stop(ctx.currentTime + n.inicio + n.duracion);
         }});
     }} catch (e) {{}}
 }}
+
+
 
 // 🚨 Disparador de alertas de alto impacto
 function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
