@@ -7978,7 +7978,7 @@ const ruteos = [
     {{ nombre: "SCV1", hora: "18:35" }},
     {{ nombre: "SMX2 C0", hora: "21:15" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
-    {{ nombre: "SJA1 C1", hora: "02:21" }}
+    {{ nombre: "SJA1 C1", hora: "02:28" }}
 ];
 
 let ultimaAlerta = "";
