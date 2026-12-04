@@ -2803,7 +2803,6 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     <button class="opcion-menu-ruteos" onclick="limpiarPantallaCompleta()">🧹 &nbsp; LIMPIAR PANTALLA</button>
 
     <!-- 👁️ OPCIÓN 2: OCULTAR PLANES EXTRA -->
-    <button id="btn-ocultar-extra-menu" class="opcion-menu-ruteos" onclick="togglePlanesExtra()">👁️ &nbsp; OCULTAR PLANES EXTRA</button>
 
     <!-- 🗺️ OPCIÓN 3: MAPA DE EXTENDIDO -->
     <button class="opcion-menu-ruteos" onclick="toggleMapaOperativo()">🗺️ &nbsp; MAPA DE EXTENDIDO</button>
