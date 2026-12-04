@@ -7971,14 +7971,14 @@ document.addEventListener("focusin", function(e) {{
 // ======================================================
 
 const ruteos = [
-    {{ nombre: "STL1", hora: "02:06" }},
+    {{ nombre: "STL1", hora: "16:30" }},
     {{ nombre: "SGD2", hora: "17:00" }},
     {{ nombre: "SMX7", hora: "17:30" }},
     {{ nombre: "SMD2", hora: "17:55" }},
     {{ nombre: "SCV1", hora: "18:35" }},
-    {{ nombre: "SMX2 C0", hora: "02:08" }},
+    {{ nombre: "SMX2 C0", hora: "21:15" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
-    {{ nombre: "SJA1 C1", hora: "02:10" }}
+    {{ nombre: "SJA1 C1", hora: "02:17" }}
 ];
 
 let ultimaAlerta = "";
@@ -7986,35 +7986,59 @@ let intervaloAlarmaSonora = null;
 let intervaloTituloPestana = null;
 const tituloOriginalPagina = document.title;
 
-// 🔔 SONIDO SUAVE Y ARMÓNICO (Estilo notificación cálida)
+
+// ✨ SONIDO DE FANTASÍA (Arpegio de campanitas cristalinas)
 function reproducirSonidoAlerta() {{
     try {{
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
+        if (!audioCtxGlobal) {{
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            audioCtxGlobal = new AudioCtx();
+        }}
+        if (audioCtxGlobal.state === "suspended") {{
+            audioCtxGlobal.resume();
+        }}
 
-        // Dos notas suaves y cálidas (Do5 -> Mi5)
-        const notas = [
-            {{ freq: 523.25, inicio: 0, duracion: 0.35 }},
-            {{ freq: 659.25, inicio: 0.16, duracion: 0.45 }}
+        // Notas agudas en escala mágica (Do6 -> Mi6 -> Sol6 -> Si6 -> Do7)
+        const campanitas = [
+            {{ freq: 1046.50, inicio: 0.00, duracion: 0.65, vol: 0.22 }}, // Do6
+            {{ freq: 1318.51, inicio: 0.09, duracion: 0.70, vol: 0.24 }}, // Mi6
+            {{ freq: 1567.98, inicio: 0.18, duracion: 0.75, vol: 0.26 }}, // Sol6
+            {{ freq: 1975.53, inicio: 0.27, duracion: 0.85, vol: 0.24 }}, // Si6
+            {{ freq: 2093.00, inicio: 0.36, duracion: 1.10, vol: 0.28 }}  // Do7 (destello final)
         ];
 
-        notas.forEach(n => {{
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
+        campanitas.forEach(c => {{
+            const osc = audioCtxGlobal.createOscillator();
+            const armonico = audioCtxGlobal.createOscillator();
+            const gain = audioCtxGlobal.createGain();
+            const gainArmonico = audioCtxGlobal.createGain();
 
-            osc.type = "sine"; // Onda pura, sin estridencia
-            osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.inicio);
+            // Tono principal cristalino
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(c.freq, audioCtxGlobal.currentTime + c.inicio);
 
-            // Volumen suave (0.14) con entrada y salida desvanecida
-            gain.gain.setValueAtTime(0.001, ctx.currentTime + n.inicio);
-            gain.gain.linearRampToValueAtTime(0.14, ctx.currentTime + n.inicio + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.inicio + n.duracion);
+            // Armónico sutil una octava arriba para darle el brillo metálico de campanita
+            armonico.type = "sine";
+            armonico.frequency.setValueAtTime(c.freq * 2, audioCtxGlobal.currentTime + c.inicio);
+
+            // Envolvente tipo campana: golpe instantáneo y desvanecimiento largo
+            gain.gain.setValueAtTime(0.001, audioCtxGlobal.currentTime + c.inicio);
+            gain.gain.linearRampToValueAtTime(c.vol, audioCtxGlobal.currentTime + c.inicio + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtxGlobal.currentTime + c.inicio + c.duracion);
+
+            gainArmonico.gain.setValueAtTime(0.001, audioCtxGlobal.currentTime + c.inicio);
+            gainArmonico.gain.linearRampToValueAtTime(c.vol * 0.25, audioCtxGlobal.currentTime + c.inicio + 0.01);
+            gainArmonico.gain.exponentialRampToValueAtTime(0.0005, audioCtxGlobal.currentTime + c.inicio + (c.duracion * 0.5));
 
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            armonico.connect(gainArmonico);
+            gain.connect(audioCtxGlobal.destination);
+            gainArmonico.connect(audioCtxGlobal.destination);
 
-            osc.start(ctx.currentTime + n.inicio);
-            osc.stop(ctx.currentTime + n.inicio + n.duracion);
+            osc.start(audioCtxGlobal.currentTime + c.inicio);
+            armonico.start(audioCtxGlobal.currentTime + c.inicio);
+            osc.stop(audioCtxGlobal.currentTime + c.inicio + c.duracion);
+            armonico.stop(audioCtxGlobal.currentTime + c.inicio + c.duracion);
         }});
     }} catch (e) {{}}
 }}
