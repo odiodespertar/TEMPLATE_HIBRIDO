@@ -2736,35 +2736,55 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
 <body>
 <div id="google-alert">⚠️ <span id="alert-msg"></span> [ENTER para cerrar]</div>
 
-<!-- 🔔 MODAL DE ALERTA DE INICIO DE RUTEO -->
-<div id="modal-alerta-ruteo" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.78); z-index: 99999999; justify-content: center; align-items: center; backdrop-filter: blur(3px);">
-    <div style="background: #1e2022; border: 2.5px solid #FFE600; border-radius: 16px; max-width: 500px; width: 90%; padding: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.85); color: #ffffff; font-family: sans-serif; text-align: left; animation: popAlerta 0.25s ease-out;">
+<!-- 🔔 MODAL DE ALERTA DE INICIO DE RUTEO (ALTO IMPACTO VISUAL) -->
+<div id="modal-alerta-ruteo" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 99999999; justify-content: center; align-items: flex-start; padding: 12px 5px; box-sizing: border-box; backdrop-filter: blur(4px); overflow-y: auto; animation: flashFondoAlerta 1s infinite alternate;">
+    <div style="background: #141619; border: 3.5px solid #FFE600; border-radius: 14px; width: 97%; max-width: 100%; padding: 14px 12px; box-sizing: border-box; color: #ffffff; font-family: sans-serif; text-align: left; margin-top: 15px; animation: pulsoTarjetaAlerta 0.6s infinite alternate;">
         
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #34383d; padding-bottom: 12px; margin-bottom: 15px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 28px;">🚨</span>
-                <div>
-                    <div style="font-size: 11px; color: #FFE600; font-weight: 800; letter-spacing: 1px;">INICIO DE RUTEO DETECTADO</div>
-                    <div id="alerta-ruteo-titulo" style="font-size: 22px; font-weight: 900; color: #ffffff;">RUTEO</div>
+        <!-- Encabezado de Emergencia -->
+        <div style="background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); margin: -14px -12px 12px -12px; padding: 10px 12px; border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 2px solid #FFE600;">
+            <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+                <span style="font-size: 22px; flex-shrink: 0; animation: vibrarCampana 0.3s infinite alternate;">🚨</span>
+                <div style="min-width: 0;">
+                    <div style="font-size: 9px; color: #FFE600; font-weight: 900; letter-spacing: 1px;">¡ATENCIÓN! INICIA RUTEO</div>
+                    <div id="alerta-ruteo-titulo" style="font-size: 18px; font-weight: 900; color: #ffffff; word-wrap: break-word; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.6);">RUTEO</div>
                 </div>
             </div>
-            <span id="alerta-ruteo-hora" style="background: #2D3277; color: #ffffff; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 14px;">00:00</span>
+            <span id="alerta-ruteo-hora" style="background: #FFE600; color: #000000; padding: 4px 7px; border-radius: 6px; font-weight: 900; font-size: 12px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4);">00:00</span>
         </div>
 
-        <div id="alerta-ruteo-cuerpo" style="font-size: 14px; line-height: 1.5; color: #e2e8f0; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Cuerpo de alertas con alto contraste -->
+        <div id="alerta-ruteo-cuerpo" style="font-size: 12.5px; line-height: 1.4; color: #ffffff; display: flex; flex-direction: column; gap: 9px; word-wrap: break-word;">
             <!-- Aquí se inyectan las alertas dinámicas -->
         </div>
 
-        <button onclick="cerrarAlertaRuteo()" style="margin-top: 20px; width: 100%; background: #FFE600; color: #000000; border: none; padding: 12px; border-radius: 8px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 230, 0, 0.3);">
-            ✅ ENTENDIDO (o presiona ENTER)
+        <button onclick="cerrarAlertaRuteo()" style="margin-top: 15px; width: 100%; background: linear-gradient(180deg, #FFE600 0%, #f59e0b 100%); color: #000000; border: 2px solid #ffffff; padding: 12px 8px; border-radius: 8px; font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 230, 0, 0.5); text-transform: uppercase; letter-spacing: 0.5px;">
+            ✅ ENTENDIDO (ENTER)
         </button>
     </div>
 </div>
 
 <style>
-@keyframes popAlerta {{
-    0% {{ transform: scale(0.85); opacity: 0; }}
-    100% {{ transform: scale(1); opacity: 1; }}
+@keyframes flashFondoAlerta {{
+    0% {{ background-color: rgba(127, 29, 29, 0.85); }}
+    100% {{ background-color: rgba(15, 23, 42, 0.92); }}
+}}
+
+@keyframes pulsoTarjetaAlerta {{
+    0% {{
+        transform: scale(0.985);
+        border-color: #FFE600;
+        box-shadow: 0 0 15px rgba(255, 230, 0, 0.6), 0 0 30px rgba(220, 38, 38, 0.5);
+    }}
+    100% {{
+        transform: scale(1.015);
+        border-color: #ff2a2a;
+        box-shadow: 0 0 28px rgba(255, 42, 42, 0.95), 0 0 45px rgba(255, 230, 0, 0.8);
+    }}
+}}
+
+@keyframes vibrarCampana {{
+    0% {{ transform: rotate(-15deg) scale(1.1); }}
+    100% {{ transform: rotate(15deg) scale(1.25); }}
 }}
 </style>
 
@@ -8078,37 +8098,51 @@ document.addEventListener("focusin", function(e) {{
 // ======================================================
 
 const ruteos = [
-    {{ nombre: "STL1", hora: "01:20" }},
+    {{ nombre: "STL1", hora: "01:330" }},
     {{ nombre: "SGD2", hora: "17:00" }},
     {{ nombre: "SMX7", hora: "17:30" }},
     {{ nombre: "SMD2", hora: "17:55" }},
     {{ nombre: "SCV1", hora: "18:35" }},
-    {{ nombre: "SMX2 C0", hora: "01:25" }},
+    {{ nombre: "SMX2 C0", hora: "01:35" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
-    {{ nombre: "SJA1 C1", hora: "01:30" }}
+    {{ nombre: "SJA1 C1", hora: "01:38" }}
 ];
 
 let ultimaAlerta = "";
+let intervaloAlarmaSonora = null;
+let intervaloTituloPestana = null;
+const tituloOriginalPagina = document.title;
 
-// 🔊 Sonido sutil de alerta usando Web Audio API (sin archivos externos)
+// 🔊 ALARMA SONORA INTENSA (Triple pulso penetrante)
 function reproducirSonidoAlerta() {{
     try {{
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime); // Nota La5
-        osc.frequency.setValueAtTime(1108.73, ctx.currentTime + 0.15); // Nota Do#6
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+
+        const tiempos = [0, 0.22, 0.44];
+        const frecuencias = [987.77, 1174.66, 1318.51];
+
+        tiempos.forEach((t, idx) => {{
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = "triangle"; 
+            osc.frequency.setValueAtTime(frecuencias[idx], ctx.currentTime + t);
+
+            gain.gain.setValueAtTime(0.01, ctx.currentTime + t);
+            gain.gain.linearRampToValueAtTime(0.65, ctx.currentTime + t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.19);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(ctx.currentTime + t);
+            osc.stop(ctx.currentTime + t + 0.20);
+        }});
     }} catch (e) {{}}
 }}
 
-// 🚨 Disparador de alertas por regla de negocio
+// 🚨 Disparador de alertas de alto impacto
 function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
     const modal = document.getElementById("modal-alerta-ruteo");
     const titulo = document.getElementById("alerta-ruteo-titulo");
@@ -8120,18 +8154,18 @@ function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
     titulo.innerText = nombreRuteo;
     badgeHora.innerText = horaRuteo + " hrs";
 
-    // 1. REGLA GLOBAL (Aplica a todos los ruteos)
+    // 1. REGLA GLOBAL (Todos los ruteos)
     let alertasHtml = `
-        <div style="background: #1e3a8a; border-left: 4px solid #38bdf8; padding: 10px 12px; border-radius: 6px;">
-            🌧️ <b>File de Lluvias:</b> Recuerda revisar el file de lluvias para reducción de <b>ORH</b>.
+        <div style="background: #172554; border: 1.5px solid #38bdf8; border-left: 5px solid #38bdf8; padding: 9px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+            🌧️ <b style="color: #7dd3fc;">FILE DE LLUVIAS:</b><br>Recuerda revisar el file de lluvias para reducción de <b style="color: #FFE600;">ORH</b>.
         </div>
     `;
 
     // 2. REGLA ESPECÍFICA: SMX2 C0
     if (nombreRuteo.toUpperCase() === "SMX2 C0") {{
         alertasHtml += `
-            <div style="background: #422006; border-left: 4px solid #facc15; padding: 10px 12px; border-radius: 6px;">
-                🚐 <b>Regla Small Van (SMX2 C0):</b> Las <b>Small Van NO llevan nodos</b> si en el plan hay MLP o Rentals. Si <b>solo</b> hay Small Van, entonces <b>SÍ llevan</b>.
+            <div style="background: #422006; border: 1.5px solid #facc15; border-left: 5px solid #facc15; padding: 9px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+                🚐 <b style="color: #fde047;">REGLA SMALL VAN (SMX2 C0):</b><br>• Las <b>Small Van NO llevan nodos</b> si en el plan hay MLP o Rentals.<br>• Si <b>solo</b> hay Small Van, entonces <b>SÍ llevan</b>.
             </div>
         `;
     }}
@@ -8139,10 +8173,10 @@ function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
     // 3. REGLA ESPECÍFICA: SJA1 C1
     if (nombreRuteo.toUpperCase() === "SJA1 C1") {{
         alertasHtml += `
-            <div style="background: #450a0a; border-left: 4px solid #f87171; padding: 10px 12px; border-radius: 6px;">
-                ⚠️ <b>Regla Centro (SJA1 C1):</b><br>
+            <div style="background: #450a0a; border: 1.5px solid #f87171; border-left: 5px solid #ff2a2a; padding: 9px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+                ⚠️ <b style="color: #fca5a5;">REGLA CENTRO (SJA1 C1):</b><br>
                 • <b>MLP en Centro</b> NO llevan nodos.<br>
-                • <b>Rentals</b> van como híbridas y <b>DC</b> dedicadas.<br>
+                • <b>Rentals</b> híbridas y <b>DC</b> dedicadas.<br>
                 • Hay <b>restricción vehicular en Centro</b> y deja IDs fuera.
             </div>
         `;
@@ -8150,19 +8184,41 @@ function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
 
     cuerpo.innerHTML = alertasHtml;
     modal.style.display = "flex";
+
+    if (intervaloAlarmaSonora) clearInterval(intervaloAlarmaSonora);
+    if (intervaloTituloPestana) clearInterval(intervaloTituloPestana);
+
     reproducirSonidoAlerta();
+    intervaloAlarmaSonora = setInterval(() => {{
+        reproducirSonidoAlerta();
+    }}, 3500);
+
+    let toggleTitulo = false;
+    intervaloTituloPestana = setInterval(() => {{
+        document.title = toggleTitulo ? `🚨 ¡RUTEO ${{nombreRuteo}}!` : `⚠️ REVISAR REGLAS (${{horaRuteo}})`;
+        toggleTitulo = !toggleTitulo;
+    }}, 800);
 }}
 
 function cerrarAlertaRuteo() {{
     const modal = document.getElementById("modal-alerta-ruteo");
     if (modal) modal.style.display = "none";
+
+    if (intervaloAlarmaSonora) {{
+        clearInterval(intervaloAlarmaSonora);
+        intervaloAlarmaSonora = null;
+    }}
+    if (intervaloTituloPestana) {{
+        clearInterval(intervaloTituloPestana);
+        intervaloTituloPestana = null;
+    }}
+    document.title = tituloOriginalPagina;
 }}
 
 function actualizarRelojRuteos() {{
     const ahora = new Date();
     document.getElementById("hora-actual").innerText = ahora.toLocaleTimeString();
 
-    // Formato HH:MM actual (ej. "21:15")
     const hh = String(ahora.getHours()).padStart(2, "0");
     const mm = String(ahora.getMinutes()).padStart(2, "0");
     const horaActualStr = `${{hh}}:${{mm}}`;
@@ -8171,7 +8227,7 @@ function actualizarRelojRuteos() {{
     for (let tarea of ruteos) {{
         const claveAlerta = `${{tarea.nombre}}_${{tarea.hora}}`;
         if (tarea.hora === horaActualStr && ultimaAlerta !== claveAlerta) {{
-            ultimaAlerta = claveAlerta; // Evita que vuelva a saltar en el mismo minuto
+            ultimaAlerta = claveAlerta;
             dispararAlertaRuteo(tarea.nombre, tarea.hora);
         }}
     }}
