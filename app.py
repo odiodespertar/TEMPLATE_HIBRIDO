@@ -2736,57 +2736,57 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
 <body>
 <div id="google-alert">⚠️ <span id="alert-msg"></span> [ENTER para cerrar]</div>
 
-<!-- 🔔 MODAL DE ALERTA DE INICIO DE RUTEO (ALTO IMPACTO VISUAL) -->
-<div id="modal-alerta-ruteo" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 99999999; justify-content: center; align-items: flex-start; padding: 12px 5px; box-sizing: border-box; backdrop-filter: blur(4px); overflow-y: auto; animation: flashFondoAlerta 1s infinite alternate;">
-    <div style="background: #141619; border: 3.5px solid #FFE600; border-radius: 14px; width: 97%; max-width: 100%; padding: 14px 12px; box-sizing: border-box; color: #ffffff; font-family: sans-serif; text-align: left; margin-top: 15px; animation: pulsoTarjetaAlerta 0.6s infinite alternate;">
+
+
+<!-- 🔔 BANNER FLOTANTE DE ALERTA (PERMITE SEGUIR USANDO LA APP) -->
+<div id="modal-alerta-ruteo" style="display: none; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); width: 96%; max-width: 480px; z-index: 99999999; pointer-events: auto; box-sizing: border-box;">
+    <div style="background: #141619; border: 3px solid #FFE600; border-radius: 12px; width: 100%; padding: 12px 10px; box-sizing: border-box; color: #ffffff; font-family: sans-serif; text-align: left; animation: pulsoTarjetaAlerta 0.7s infinite alternate;">
         
         <!-- Encabezado de Emergencia -->
-        <div style="background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); margin: -14px -12px 12px -12px; padding: 10px 12px; border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 2px solid #FFE600;">
+        <div style="background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); margin: -12px -10px 10px -10px; padding: 8px 10px; border-radius: 9px 9px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 2px solid #FFE600;">
             <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
-                <span style="font-size: 22px; flex-shrink: 0; animation: vibrarCampana 0.3s infinite alternate;">🚨</span>
+                <span style="font-size: 20px; flex-shrink: 0; animation: vibrarCampana 0.3s infinite alternate;">🚨</span>
                 <div style="min-width: 0;">
-                    <div style="font-size: 9px; color: #FFE600; font-weight: 900; letter-spacing: 1px;">¡ATENCIÓN! INICIA RUTEO</div>
-                    <div id="alerta-ruteo-titulo" style="font-size: 18px; font-weight: 900; color: #ffffff; word-wrap: break-word; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.6);">RUTEO</div>
+                    <div style="font-size: 9px; color: #FFE600; font-weight: 900; letter-spacing: 0.8px;">¡ATENCIÓN! INICIA RUTEO</div>
+                    <div id="alerta-ruteo-titulo" style="font-size: 16px; font-weight: 900; color: #ffffff; word-wrap: break-word; line-height: 1.1;">RUTEO</div>
                 </div>
             </div>
-            <span id="alerta-ruteo-hora" style="background: #FFE600; color: #000000; padding: 4px 7px; border-radius: 6px; font-weight: 900; font-size: 12px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4);">00:00</span>
+            <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
+                <span id="alerta-ruteo-hora" style="background: #FFE600; color: #000000; padding: 3px 6px; border-radius: 5px; font-weight: 900; font-size: 11px; white-space: nowrap;">00:00</span>
+                <button onclick="cerrarAlertaRuteo()" title="Cerrar alerta (ENTER)" style="background: rgba(0,0,0,0.45); color: #ffffff; border: 1px solid #ffffff; border-radius: 5px; width: 24px; height: 24px; font-weight: bold; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;">✕</button>
+            </div>
         </div>
 
-        <!-- Cuerpo de alertas con alto contraste -->
-        <div id="alerta-ruteo-cuerpo" style="font-size: 12.5px; line-height: 1.4; color: #ffffff; display: flex; flex-direction: column; gap: 9px; word-wrap: break-word;">
+        <!-- Cuerpo de alertas compacto -->
+        <div id="alerta-ruteo-cuerpo" style="font-size: 12px; line-height: 1.35; color: #ffffff; display: flex; flex-direction: column; gap: 7px; word-wrap: break-word;">
             <!-- Aquí se inyectan las alertas dinámicas -->
         </div>
 
-        <button onclick="cerrarAlertaRuteo()" style="margin-top: 15px; width: 100%; background: linear-gradient(180deg, #FFE600 0%, #f59e0b 100%); color: #000000; border: 2px solid #ffffff; padding: 12px 8px; border-radius: 8px; font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 230, 0, 0.5); text-transform: uppercase; letter-spacing: 0.5px;">
-            ✅ ENTENDIDO (ENTER)
+        <button onclick="cerrarAlertaRuteo()" style="margin-top: 10px; width: 100%; background: linear-gradient(180deg, #FFE600 0%, #f59e0b 100%); color: #000000; border: 1.5px solid #ffffff; padding: 8px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 230, 0, 0.4); text-transform: uppercase;">
+            ✅ ENTENDIDO / CERRAR (ENTER)
         </button>
     </div>
 </div>
 
 <style>
-@keyframes flashFondoAlerta {{
-    0% {{ background-color: rgba(127, 29, 29, 0.85); }}
-    100% {{ background-color: rgba(15, 23, 42, 0.92); }}
-}}
-
 @keyframes pulsoTarjetaAlerta {{
     0% {{
-        transform: scale(0.985);
         border-color: #FFE600;
-        box-shadow: 0 0 15px rgba(255, 230, 0, 0.6), 0 0 30px rgba(220, 38, 38, 0.5);
+        box-shadow: 0 4px 18px rgba(255, 230, 0, 0.55), 0 0 25px rgba(220, 38, 38, 0.5);
     }}
     100% {{
-        transform: scale(1.015);
         border-color: #ff2a2a;
-        box-shadow: 0 0 28px rgba(255, 42, 42, 0.95), 0 0 45px rgba(255, 230, 0, 0.8);
+        box-shadow: 0 4px 25px rgba(255, 42, 42, 0.95), 0 0 35px rgba(255, 230, 0, 0.75);
     }}
 }}
 
 @keyframes vibrarCampana {{
-    0% {{ transform: rotate(-15deg) scale(1.1); }}
-    100% {{ transform: rotate(15deg) scale(1.25); }}
+    0% {{ transform: rotate(-15deg) scale(1.05); }}
+    100% {{ transform: rotate(15deg) scale(1.2); }}
 }}
 </style>
+
+
 
 
 <!-- 🟢 ESTRUCTURA DEL MENÚ LATERAL -->
@@ -6653,18 +6653,29 @@ function resetRow(sel) {{
         }}
     }}
 
+
+
 // === TU ESCUCHADOR DE TECLADO SIGUE TOTALMENTE INTACTO ABAJO ===
     document.addEventListener('keydown', (e) => {{
         const calc = document.getElementById('calc_wrapper');
         const alerta = document.getElementById('google-alert');
         const modalRuteo = document.getElementById('modal-alerta-ruteo');
 
-        // 🟢 1. PRIMERO: Cerrar la nueva alerta de ruteo con ENTER o ESCAPE
-        if ((e.key === 'Enter' || e.key === 'Escape') && modalRuteo && modalRuteo.style.display === 'flex') {{
-            e.preventDefault();
-            e.stopPropagation();
-            cerrarAlertaRuteo();
-            return;
+        const elementoActivo = document.activeElement;
+        const estaEscribiendo = elementoActivo && (
+            elementoActivo.tagName === 'INPUT' || 
+            elementoActivo.tagName === 'TEXTAREA' || 
+            elementoActivo.isContentEditable
+        );
+
+        // 🟢 1. PRIMERO: Cerrar alerta de ruteo con ESCAPE siempre, o con ENTER si no estás escribiendo
+        if (modalRuteo && modalRuteo.style.display === 'block') {{
+            if (e.key === 'Escape' || (e.key === 'Enter' && !estaEscribiendo)) {{
+                e.preventDefault();
+                e.stopPropagation();
+                cerrarAlertaRuteo();
+                return;
+            }}
         }}
 
         // 2. SEGUNDO: Tu alerta roja original
