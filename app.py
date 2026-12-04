@@ -2744,7 +2744,7 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     <div style="background: #141619; border: 3px solid #FFE600; border-radius: 12px; width: 100%; padding: 14px 12px; box-sizing: border-box; color: #ffffff; font-family: sans-serif; text-align: left; animation: pulsoTarjetaAlerta 0.7s infinite alternate;">
         
         <!-- Encabezado de Emergencia -->
-        <div style="background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); margin: -14px -12px 12px -12px; padding: 10px 12px; border-radius: 9px 9px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 2px solid #FFE600;">
+        <div onpointerdown="iniciarArrastreAlerta(event)" title="Haz clic y arrastra hacia arriba o abajo" style="background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); margin: -14px -12px 12px -12px; padding: 10px 12px; border-radius: 9px 9px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 2px solid #FFE600; cursor: grab; user-select: none; touch-action: none;">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                 <span style="font-size: 24px; flex-shrink: 0; animation: vibrarCampana 0.3s infinite alternate;">🚨</span>
                 <div style="min-width: 0;">
@@ -2754,7 +2754,7 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
             </div>
             <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
                 <span id="alerta-ruteo-hora" style="background: #FFE600; color: #000000; padding: 4px 8px; border-radius: 5px; font-weight: 900; font-size: 13px; white-space: nowrap;">00:00</span>
-                <button onclick="cerrarAlertaRuteo()" title="Cerrar alerta (ENTER)" style="background: rgba(0,0,0,0.45); color: #ffffff; border: 1.5px solid #ffffff; border-radius: 5px; width: 28px; height: 28px; font-weight: bold; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;">✕</button>
+                <button onclick="cerrarAlertaRuteo()" onpointerdown="event.stopPropagation();" title="Cerrar alerta (ENTER)" style="background: rgba(0,0,0,0.45); color: #ffffff; border: 1.5px solid #ffffff; border-radius: 5px; width: 28px; height: 28px; font-weight: bold; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;">✕</button>
             </div>
         </div>
 
@@ -8051,7 +8051,7 @@ function dispararAlertaRuteo(nombreRuteo, horaRuteo) {{
     }}
 
     cuerpo.innerHTML = alertasHtml;
-    modal.style.display = "flex";
+    modal.style.display = "block";
 
     if (intervaloAlarmaSonora) clearInterval(intervaloAlarmaSonora);
     if (intervaloTituloPestana) clearInterval(intervaloTituloPestana);
@@ -8082,6 +8082,42 @@ function cerrarAlertaRuteo() {{
     }}
     document.title = tituloOriginalPagina;
 }}
+
+
+
+function iniciarArrastreAlerta(e) {{
+    const modal = document.getElementById("modal-alerta-ruteo");
+    if (!modal) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const startY = e.clientY;
+    const rect = modal.getBoundingClientRect();
+    const startTop = rect.top;
+
+    function enMovimiento(evt) {{
+        const dy = evt.clientY - startY;
+        let newTop = startTop + dy;
+
+        const minTop = 5;
+        const maxTop = Math.max(10, window.innerHeight - modal.offsetHeight - 10);
+        newTop = Math.max(minTop, Math.min(maxTop, newTop));
+
+        modal.style.top = newTop + "px";
+    }}
+
+    function alSoltar() {{
+        window.removeEventListener("pointermove", enMovimiento, true);
+        window.removeEventListener("pointerup", alSoltar, true);
+        window.removeEventListener("pointercancel", alSoltar, true);
+    }}
+
+    window.addEventListener("pointermove", enMovimiento, true);
+    window.addEventListener("pointerup", alSoltar, true);
+    window.addEventListener("pointercancel", alSoltar, true);
+}}
+
 
 function actualizarRelojRuteos() {{
     const ahora = new Date();
