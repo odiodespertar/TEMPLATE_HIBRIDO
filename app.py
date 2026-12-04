@@ -7978,7 +7978,7 @@ const ruteos = [
     {{ nombre: "SCV1", hora: "18:35" }},
     {{ nombre: "SMX2 C0", hora: "21:15" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
-    {{ nombre: "SJA1 C1", hora: "02:19" }}
+    {{ nombre: "SJA1 C1", hora: "02:21" }}
 ];
 
 let ultimaAlerta = "";
@@ -7987,59 +7987,24 @@ let intervaloTituloPestana = null;
 const tituloOriginalPagina = document.title;
 
 
-// ✨ SONIDO DE FANTASÍA (Arpegio de campanitas cristalinas)
+// 🔔 AUDIO NATIVO DE CAMPANITAS (No falla en iframes de Streamlit)
+const sonidoCampanitas = new Audio("https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3");
+sonidoCampanitas.volume = 0.85;
+
+// 🔓 Desbloquea el audio al primer clic en cualquier parte
+document.addEventListener("click", () => {{
+    sonidoCampanitas.load();
+}}, {{ once: true }});
+
 function reproducirSonidoAlerta() {{
     try {{
-        if (!audioCtxGlobal) {{
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            audioCtxGlobal = new AudioCtx();
+        sonidoCampanitas.currentTime = 0; // Reinicia desde el inicio
+        let promesa = sonidoCampanitas.play();
+        if (promesa !== undefined) {{
+            promesa.catch(error => {{
+                console.log("Haz clic en la pantalla para habilitar el sonido:", error);
+            }});
         }}
-        if (audioCtxGlobal.state === "suspended") {{
-            audioCtxGlobal.resume();
-        }}
-
-        // Notas agudas en escala mágica (Do6 -> Mi6 -> Sol6 -> Si6 -> Do7)
-        const campanitas = [
-            {{ freq: 1046.50, inicio: 0.00, duracion: 0.65, vol: 0.22 }}, // Do6
-            {{ freq: 1318.51, inicio: 0.09, duracion: 0.70, vol: 0.24 }}, // Mi6
-            {{ freq: 1567.98, inicio: 0.18, duracion: 0.75, vol: 0.26 }}, // Sol6
-            {{ freq: 1975.53, inicio: 0.27, duracion: 0.85, vol: 0.24 }}, // Si6
-            {{ freq: 2093.00, inicio: 0.36, duracion: 1.10, vol: 0.28 }}  // Do7 (destello final)
-        ];
-
-        campanitas.forEach(c => {{
-            const osc = audioCtxGlobal.createOscillator();
-            const armonico = audioCtxGlobal.createOscillator();
-            const gain = audioCtxGlobal.createGain();
-            const gainArmonico = audioCtxGlobal.createGain();
-
-            // Tono principal cristalino
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(c.freq, audioCtxGlobal.currentTime + c.inicio);
-
-            // Armónico sutil una octava arriba para darle el brillo metálico de campanita
-            armonico.type = "sine";
-            armonico.frequency.setValueAtTime(c.freq * 2, audioCtxGlobal.currentTime + c.inicio);
-
-            // Envolvente tipo campana: golpe instantáneo y desvanecimiento largo
-            gain.gain.setValueAtTime(0.001, audioCtxGlobal.currentTime + c.inicio);
-            gain.gain.linearRampToValueAtTime(c.vol, audioCtxGlobal.currentTime + c.inicio + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtxGlobal.currentTime + c.inicio + c.duracion);
-
-            gainArmonico.gain.setValueAtTime(0.001, audioCtxGlobal.currentTime + c.inicio);
-            gainArmonico.gain.linearRampToValueAtTime(c.vol * 0.25, audioCtxGlobal.currentTime + c.inicio + 0.01);
-            gainArmonico.gain.exponentialRampToValueAtTime(0.0005, audioCtxGlobal.currentTime + c.inicio + (c.duracion * 0.5));
-
-            osc.connect(gain);
-            armonico.connect(gainArmonico);
-            gain.connect(audioCtxGlobal.destination);
-            gainArmonico.connect(audioCtxGlobal.destination);
-
-            osc.start(audioCtxGlobal.currentTime + c.inicio);
-            armonico.start(audioCtxGlobal.currentTime + c.inicio);
-            osc.stop(audioCtxGlobal.currentTime + c.inicio + c.duracion);
-            armonico.stop(audioCtxGlobal.currentTime + c.inicio + c.duracion);
-        }});
     }} catch (e) {{}}
 }}
 
