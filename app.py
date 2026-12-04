@@ -2802,9 +2802,9 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     <!-- 🧹 OPCIÓN 1: LIMPIAR PANTALLA -->
     <button class="opcion-menu-ruteos" onclick="limpiarPantallaCompleta()">🧹 &nbsp; LIMPIAR PANTALLA</button>
 
+    <!-- 👁️ OPCIÓN 2: OCULTAR PLANES EXTRA -->
+    <button id="btn-ocultar-extra-menu" class="opcion-menu-ruteos" onclick="togglePlanesExtra()">👁️ &nbsp; OCULTAR PLANES EXTRA</button>
 
-
-   
     <!-- 🗺️ OPCIÓN 3: MAPA DE EXTENDIDO -->
     <button class="opcion-menu-ruteos" onclick="toggleMapaOperativo()">🗺️ &nbsp; MAPA DE EXTENDIDO</button>
 
@@ -2872,7 +2872,104 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     margin-bottom:10px;
 ">
 
+<!-- 👇 RUTEO EN PANTALLA (DROPDOWN MODERNO CENTRADO) -->
+<div style="
+    background-color: #1e2022; 
+    padding: 10px 18px; 
+    border-radius: 12px; 
+    text-align: center; 
+    margin-bottom: 12px; 
+    border: 1px solid #34383d;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    position: relative;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+">
+    <div style="font-size: 10px; color: #d0d0d0; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px;">
+        👇 RUTEO EN PANTALLA
+    </div>
 
+    <!-- Select nativo oculto para mantener compatibilidad con las funciones de tu app -->
+    <select id="ciclo-selector" onchange="cambiarCiclo(this.value)" style="display: none !important;">
+        <option value="2">🟢 C1 SCP1</option>
+        <option value="6">🔴 C1 SJA1</option>
+        <option value="7">🔴 C1 SCH1</option>
+        <option value="8">🔴 C1 SMD1</option>
+        <option value="1">🟡 PREC SMX5</option>
+        <option value="5">🟡 PREC SMX2</option>
+        <option value="4" selected>🟢 SISTÉMICO</option>
+        <option value="9">🟣 C1 VACÍA</option>
+        <option value="10">🟡 PREC SMX8</option>
+    </select>
+
+    <!-- Botón visible del Dropdown -->
+    <div id="custom-dropdown-btn" onclick="toggleCustomDropdown()" style="
+        background: #282c30;
+        color: #ffffff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border: 1px solid #42474e;
+        transition: all 0.2s ease;
+        user-select: none;
+    ">
+        <span id="custom-dropdown-selected" style="text-align: center; width: 100%;">🟢 SISTÉMICO</span>
+        <span style="font-size: 12px; color: #888; transition: transform 0.2s; position: absolute; right: 16px;" id="dropdown-arrow">▼</span>
+    </div>
+
+    <!-- Lista desplegable estilizada -->
+    <div id="custom-dropdown-menu" style="
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #25282c;
+        border: 1px solid #42474e;
+        border-radius: 10px;
+        margin-top: 6px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        z-index: 99999;
+        overflow: hidden;
+    ">
+        <div class="custom-option" onclick="seleccionarOpcionCustom('2', '🟢 C1 SCP1')">🟢 C1 SCP1</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('6', '🔴 C1 SJA1')">🔴 C1 SJA1</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('7', '🔴 C1 SCH1')">🔴 C1 SCH1</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('8', '🔴 C1 SMD1')">🔴 C1 SMD1</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('1', '🟡 PREC SMX5')">🟡 PREC SMX5</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('5', '🟡 PREC SMX2')">🟡 PREC SMX2</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('4', '🟢 SISTÉMICO')">🟢 SISTÉMICO</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('9', '🟣 C1 VACÍA')">🟣 C1 VACÍA</div>
+        <div class="custom-option" onclick="seleccionarOpcionCustom('10', '🟡 PREC SMX8')">🟡 PREC SMX8</div>
+    </div>
+</div>
+
+<style>
+    .custom-option {{
+        padding: 10px 16px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #e0e0e0;
+        text-align: center;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+        border-bottom: 1px solid #2e3237;
+    }}
+    .custom-option:last-child {{
+        border-bottom: none;
+    }}
+    .custom-option:hover {{
+        background: #20B2AA;
+        color: #ffffff;
+    }}
+</style>
 
 <script>
     function toggleCustomDropdown() {{
@@ -2948,6 +3045,33 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
 
 
 
+        <div id="resumen-flota-ruteada" style="display: flex; gap: 15px; margin: 15px 0; justify-content: center;">
+        <div style="background: #d7e5fa; padding: 8px; border-radius: 5px; border: 1px solid #bbdefb; text-align: center; width: 100px;">
+            <div style="font-size: 10px; font-weight: bold; color: #0861c7;">MLP</div>
+            <div id="val-mlp-rute-2" style="font-size: 14px; font-weight: bold;">0</div>
+        </div>
+        <div style="background: #c6f7f3; padding: 8px; border-radius: 5px; border: 1px solid #68b0ac; text-align: center; width: 100px;">
+            <div style="font-size: 10px; font-weight: bold; color: #12736d;">RENTAL</div>
+            <div id="val-rental-rute-2" style="font-size: 14px; font-weight: bold;">0</div>
+        </div>
+        <div style="background: #d3f5d3; padding: 8px; border-radius: 5px; border: 1px solid #90EE90; text-align: center; width: 100px;">
+            <div style="font-size: 10px; font-weight: bold; color: #209626;">CAR</div>
+            <div id="val-car-rute-2" style="font-size: 14px; font-weight: bold;">0</div>
+        </div>
+    </div>
+
+
+<div id="dos-pct-global"
+     style="
+        background:#f5f5f5;
+        border:1px solid #d0d0d0;
+        border-radius:6px;
+        padding:6px;
+        margin-bottom:10px;
+        text-align:center;
+        font-weight:bold;
+        color:#25282b;">
+</div>
 
 
 
