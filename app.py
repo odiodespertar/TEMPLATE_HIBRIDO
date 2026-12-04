@@ -3699,7 +3699,7 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     const perfiles = {json.dumps(PERFILES)};
     const perfilActual = "{perfil_actual}";
 
-    let currentTab = 2;
+    let currentTab = 4;
     let editedRowsPlan = new Set();
     let curC = "";
     let chronoInterval;
@@ -6724,10 +6724,7 @@ function resetRow(sel) {{
 
 
     document.addEventListener("DOMContentLoaded", function() {{
-        const selector = document.getElementById("ciclo-selector");
-        if (selector) {{
-            cambiarCiclo(selector.value);
-        }}
+        cambiarCiclo(4);
     }});
 
 
