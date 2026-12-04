@@ -2663,8 +2663,9 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
 #menu-lateral-ruteos {{
     position: fixed;
     top: 0;
-    left: -520px;
-    width: 500px;
+    left: -100%;
+    width: 92%;
+    max-width: 460px;
     height: 100vh;
     background: #1e2022;
     z-index: 9999998;
