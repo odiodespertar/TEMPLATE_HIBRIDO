@@ -8109,14 +8109,14 @@ document.addEventListener("focusin", function(e) {{
 // ======================================================
 
 const ruteos = [
-    {{ nombre: "STL1", hora: "01:33" }},
+    {{ nombre: "STL1", hora: "01:43" }},
     {{ nombre: "SGD2", hora: "17:00" }},
     {{ nombre: "SMX7", hora: "17:30" }},
     {{ nombre: "SMD2", hora: "17:55" }},
     {{ nombre: "SCV1", hora: "18:35" }},
-    {{ nombre: "SMX2 C0", hora: "01:35" }},
+    {{ nombre: "SMX2 C0", hora: "01:45" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
-    {{ nombre: "SJA1 C1", hora: "01:38" }}
+    {{ nombre: "SJA1 C1", hora: "01:48" }}
 ];
 
 let ultimaAlerta = "";
