@@ -2763,8 +2763,8 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
 
 <style>
 @keyframes popAlerta {{
-    0% { transform: scale(0.85); opacity: 0; }}
-    100% { transform: scale(1); opacity: 1; }}
+    0% {{ transform: scale(0.85); opacity: 0; }}
+    100% {{ transform: scale(1); opacity: 1; }}
 }}
 </style>
 
