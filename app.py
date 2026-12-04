@@ -8098,7 +8098,7 @@ document.addEventListener("focusin", function(e) {{
 // ======================================================
 
 const ruteos = [
-    {{ nombre: "STL1", hora: "01:330" }},
+    {{ nombre: "STL1", hora: "01:33" }},
     {{ nombre: "SGD2", hora: "17:00" }},
     {{ nombre: "SMX7", hora: "17:30" }},
     {{ nombre: "SMD2", hora: "17:55" }},
