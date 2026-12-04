@@ -2763,7 +2763,7 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
         </div>
 
         <button onclick="cerrarAlertaRuteo()" style="margin-top: 12px; width: 100%; background: linear-gradient(180deg, #FFE600 0%, #f59e0b 100%); color: #000000; border: 1.5px solid #ffffff; padding: 10px; border-radius: 8px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(255, 230, 0, 0.4); text-transform: uppercase;">
-            ✅ ENTENDIDO / CERRAR (ENTER)
+            ✅ ENTENDIDO / CERRAR (CLIC)
         </button>
     </div>
 </div>
@@ -3006,21 +3006,44 @@ body.excel-view .poligono-bloque th:nth-child(7) {{ width: 45px !important; }} /
     }});
 </script>
 
-<div id="panel-control-unico" style="display: flex; gap: 20px; background: #25282b; padding: 15px; border-radius: 10px; color: white; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="text-align: center;">
-        <div id="hora-actual" style="font-size: 22px; font-weight: bold;">00:00:00</div>
-        <div style="font-size: 9px; color: #26d0ff; letter-spacing: 1px;">HORA ACTUAL</div>
+
+
+<div id="panel-control-unico" style="
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 6px; 
+    background: #25282b; 
+    padding: 12px 8px; 
+    border-radius: 10px; 
+    color: white; 
+    margin: 15px 0; 
+    width: 100%; 
+    box-sizing: border-box;
+    overflow: hidden;
+">
+    <!-- Columna 1: Hora Actual -->
+    <div style="flex: 1; min-width: 0; text-align: center;">
+        <div id="hora-actual" style="font-size: clamp(14px, 5vw, 22px); font-weight: bold; white-space: nowrap;">00:00:00</div>
+        <div style="font-size: clamp(7px, 2.2vw, 9px); color: #26d0ff; letter-spacing: 0.5px; margin-top: 2px;">HORA ACTUAL</div>
     </div>
-    <div style="text-align: center; border-left: 1px solid #ffffff; padding-left: 20px; min-width: 120px;">
-        <div id="proximo-ruteo" style="font-size: 16px; font-weight: bold; color: #ff9b21; line-height: 1.1;">Sin tareas</div>
-        <div id="hora-ruteo" style="font-size: 14px; font-weight: bold; color: #ffffff; margin-top: 2px;">--</div>
-        <div style="font-size: 9px; color: #d0d0d0; letter-spacing: 1px; margin-top: 2px;">SIGUIENTE RUTEO</div>
+
+    <!-- Columna 2: Siguiente Ruteo -->
+    <div style="flex: 1.15; min-width: 0; text-align: center; border-left: 1px solid rgba(255,255,255,0.4); border-right: 1px solid rgba(255,255,255,0.4); padding: 0 4px;">
+        <div id="proximo-ruteo" style="font-size: clamp(13px, 4.2vw, 16px); font-weight: bold; color: #ff9b21; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sin tareas</div>
+        <div id="hora-ruteo" style="font-size: clamp(11px, 3.5vw, 14px); font-weight: bold; color: #ffffff; margin-top: 2px; white-space: nowrap;">--</div>
+        <div style="font-size: clamp(7px, 2.2vw, 9px); color: #d0d0d0; letter-spacing: 0.5px; margin-top: 2px;">SIGUIENTE RUTEO</div>
     </div>
-    <div style="text-align: center; border-left: 1px solid #ffffff; padding-left: 20px;">
-        <div id="cuenta-regresiva" style="font-size: 22px; font-weight: bold; color: #7CFFB2;">00:00</div>
-        <div style="font-size: 9px; color: #d0d0d0; letter-spacing: 1px;">TIEMPO RESTANTE</div>
+
+    <!-- Columna 3: Tiempo Restante -->
+    <div style="flex: 1; min-width: 0; text-align: center;">
+        <div id="cuenta-regresiva" style="font-size: clamp(14px, 5vw, 22px); font-weight: bold; color: #7CFFB2; white-space: nowrap;">00:00</div>
+        <div style="font-size: clamp(7px, 2.2vw, 9px); color: #d0d0d0; letter-spacing: 0.5px; margin-top: 2px;">TIEMPO RESTANTE</div>
     </div>
 </div>
+
+
+
 
         <div id="resumen-flota-ruteada" style="display: flex; gap: 15px; margin: 15px 0; justify-content: center;">
         <div style="background: #d7e5fa; padding: 8px; border-radius: 5px; border: 1px solid #bbdefb; text-align: center; width: 100px;">
