@@ -7942,10 +7942,10 @@ function updateFleetFloat() {{
 
     document.getElementById('fleet-float-body').innerHTML = html;
 
-    // Actualización de los cuadritos superiores
-    document.getElementById("val-mlp-rute-2").innerText = totalMLPReal;
-    document.getElementById("val-rental-rute-2").innerText = totalRentalReal;
-    document.getElementById("val-car-rute-2").innerText = totalCarReal;
+    // Actualización segura de los cuadritos superiores
+    if (document.getElementById("val-mlp-rute-2")) document.getElementById("val-mlp-rute-2").innerText = totalMLPReal;
+    if (document.getElementById("val-rental-rute-2")) document.getElementById("val-rental-rute-2").innerText = totalRentalReal;
+    if (document.getElementById("val-car-rute-2")) document.getElementById("val-car-rute-2").innerText = totalCarReal;
 
     if (typeof guardarEstado === 'function') {{ guardarEstado(); }}
 }}
