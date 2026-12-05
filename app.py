@@ -7976,6 +7976,7 @@ const ruteos = [
     {{ nombre: "SMX7", hora: "17:30" }},
     {{ nombre: "SMD2", hora: "17:55" }},
     {{ nombre: "SCV1", hora: "18:35" }},
+    {{ nombre: "SCV1 C0", hora: "19:00" }},
     {{ nombre: "SMX2 C0", hora: "21:15" }},
     {{ nombre: "SMX5 C0", hora: "22:15" }},
     {{ nombre: "SJA1 C1", hora: "23:30" }}
